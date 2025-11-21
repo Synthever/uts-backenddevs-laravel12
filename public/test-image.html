@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Image</title>
+</head>
+<body>
+    <h1>Test Image Loading</h1>
+    
+    <h2>Method 1: Relative Path</h2>
+    <img src="/temp/image/8.jpg" alt="Test 1" style="width: 200px; border: 2px solid red;">
+    
+    <h2>Method 2: Full URL</h2>
+    <img src="http://127.0.0.1:8000/temp/image/8.jpg" alt="Test 2" style="width: 200px; border: 2px solid blue;">
+    
+    <h2>Method 3: Check if file exists</h2>
+    <script>
+        fetch('/temp/image/8.jpg')
+            .then(response => {
+                if (response.ok) {
+                    document.write('<p style="color: green;">✓ File exists and accessible!</p>');
+                } else {
+                    document.write('<p style="color: red;">✗ File not found: ' + response.status + '</p>');
+                }
+            })
+            .catch(error => {
+                document.write('<p style="color: red;">✗ Error: ' + error + '</p>');
+            });
+    </script>
+</body>
+</html>
